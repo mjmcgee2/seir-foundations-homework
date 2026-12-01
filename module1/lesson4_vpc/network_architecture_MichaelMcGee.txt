@@ -1,0 +1,31 @@
+NETWORK ARCHITECTURE — Michael McGee
+Designed for region: us-east-1
+Availability Zones: us-east-1a, us-east-1b, us-east-1c
+
+VPC
+  Name:        balerica-vpc
+  CIDR:        10.170.0.0/16
+
+Public Subnet
+A: 10.170.1.0/24
+B: 10.170.2.0/24
+C: 10.170.3.0/24
+
+Private Subnet 1
+A: 10.170.11.0/24
+B: 10.170.12.0/24
+C: 10.170.13.0/24
+
+Private Subnet 2
+A: 10.170.21.0/24
+B: 10.170.22.0/24
+C: 10.170.23.0/24
+
+
+WHY I DESIGNED IT THIS WAY
+
+I used a /16 for the VPC because it provides 65,536 total IP addresses, giving me a large address space that can be divided into smaller subnets. 
+I used /24 networks for the individual subnets because each /24 contains 256 total addresses, with 251 available for assignment in a normal AWS subnet after AWS reserves five addresses. 
+This gives each subnet plenty of capacity while leaving a large amount of the VPC address space available for future growth. 
+The third octet provides an organized numbering scheme that identifies the public or private tier and the Availability Zone associated with each subnet. 
+Spreading the subnets across three Availability Zones also organizes the network so workloads can be distributed across multiple locations instead of being concentrated in a single AZ.

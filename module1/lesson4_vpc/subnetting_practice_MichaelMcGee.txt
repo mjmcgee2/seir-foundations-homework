@@ -1,0 +1,463 @@
+SUBNETTING PRACTICE — Michael McGee
+
+Q1: Convert 21 and 23 to binary.
+
+Answer:
+21 = 00010101
+23 = 00010111
+
+Work:
+Weights: 128 64 32 16 8 4 2 1
+
+21:
+Bits:    0   0  0  1  0 1 0 1
+16 + 4 + 1 = 21
+
+23:
+Bits:    0   0  0  1  0 1 1 1
+16 + 4 + 2 + 1 = 23
+----
+Q2: Identify the tier and AZ for 10.20.12.50.
+
+Answer:
+Private Subnet 1, AZ B (us-east-1b).
+
+Work:
+The third octet is 12. According to Theo's network architecture table,
+10.20.12.0/24 is Private Subnet 1 in AZ B.
+Therefore, 10.20.12.50 belongs to Private Subnet 1, AZ B.
+--------
+
+Q3: Calculate the mask, total addresses and AWS assignable addresses for /26.
+
+Answer:
+Subnet mask: 255.255.255.192
+Total addresses: 64
+AWS assignable addresses: 59
+
+Work:
+32 - 26 = 6 host bits
+2^6 = 64 total addresses
+64 - 5 = 59 AWS assignable addresses
+
+/26 mask in binary:
+11111111.11111111.11111111.11000000
+
+Last octet:
+128 + 64 = 192
+
+Therefore:
+255.255.255.192
+
+----------
+
+Q4: Does 10.20.13.0/24 overlap 10.20.0.0/20?
+
+Answer:
+Yes, the networks overlap.
+
+Work:
+/20 = 255.255.240.0
+
+The partial octet is 240.
+256 - 240 = 16, so the block size is 16 in the third octet.
+
+The first /20 block starts at third octet 0.
+The next /20 block starts at third octet 16.
+Therefore, 10.20.0.0/20 covers:
+10.20.0.0 through 10.20.15.255.
+
+10.20.13.0/24 falls inside that range, so the networks overlap.
+
+*This one took me a bit to work out but the answer and the reasoning behind it are permanently seared into my noodle.
+--------
+
+Q5: Is 172.31.255.254 RFC 1918? What about 172.32.0.1?
+
+Answer:
+172.31.255.254 is an RFC 1918 private address.
+172.32.0.1 is not an RFC 1918 private address.
+
+Work:
+The RFC 1918 private 172 range is 172.16.0.0 through 172.31.255.255.
+172.31.255.254 falls inside that range, so it is private.
+172.32.0.1 falls outside that range, so it is not an RFC 1918 private address.
+
+--------
+
+Q6: Why can an EC2 instance in a public subnet connect to a private Aurora instance without a NAT gateway?
+
+Answer:
+An EC2 instance can connect to a private Aurora instance without a NAT gateway because both resources are inside the same VPC and can communicate using their private IP addresses.
+
+Work:
+The VPC route table contains a local route that allows traffic to stay inside the VPC. A NAT gateway is not required because the traffic does not need to reach the internet. The appropriate security groups must still allow the traffic between the EC2 instance and Aurora.
+
+* I need to revisit This
+--------
+
+Q7: Divide 10.20.50.0/24 into four /26 networks.
+
+Answer:
+10.20.50.0/26
+10.20.50.64/26
+10.20.50.128/26
+10.20.50.192/26
+
+Work:
+A /26 leaves 6 host bits.
+2^6 = 64 addresses per subnet.
+
+Starting at 0 and increasing by 64:
+0
+64
+128
+192
+
+Therefore the four /26 networks are:
+10.20.50.0/26
+10.20.50.64/26
+10.20.50.128/26
+10.20.50.192/26
+
+--------
+
+Q8: Convert 192 to binary.
+
+Answer:
+192 = 11000000
+
+Work:
+Weights: 128 64 32 16 8 4 2 1
+Bits:      1  1  0  0 0 0 0 0
+
+128 + 64 = 192
+------------
+
+Q9: Convert 00101101 to decimal.
+
+Answer:
+45
+
+Work:
+Weights: 128 64 32 16 8 4 2 1
+Bits:      0  0  1  0 1 1 0 1
+
+32 + 8 + 4 + 1 = 45
+
+-------------
+
+Q10: How many total addresses are in a /28? How many can you actually use in an AWS subnet that size?
+
+Answer:
+16 total addresses
+11 AWS assignable addresses
+
+Work:
+32 - 28 = 4 host bits
+2^4 = 16 total addresses
+16 - 5 = 11 AWS assignable addresses
+
+---------
+
+Q11: The Class A private range is 10.0.0.0/8. What are its first and last addresses?
+Is 10.255.255.254 a private address? Is 11.0.0.1? Why or why not?
+
+Answer:
+First address: 10.0.0.0
+Last address: 10.255.255.255
+
+Yes, 10.255.255.254 is a private address.
+No, 11.0.0.1 is not an RFC 1918 private address.
+
+Work:
+A /8 fixes the first octet as 10 and leaves the remaining three octets available
+from 0 through 255. Therefore, the 10.0.0.0/8 private range extends from
+10.0.0.0 through 10.255.255.255.
+
+10.255.255.254 falls inside that range.
+11.0.0.1 does not because its first octet is 11 rather than 10.
+
+------------
+
+Q12: Write the /20 subnet mask in dotted decimal. Show the mask in binary first.
+
+Answer:
+255.255.240.0
+
+Work:
+A /20 requires 20 consecutive network bits set to 1.
+
+Binary:
+11111111.11111111.11110000.00000000
+
+First octet:  11111111 = 255
+Second octet: 11111111 = 255
+Third octet:  11110000 = 128 + 64 + 32 + 16 = 240
+Fourth octet: 00000000 = 0
+
+Therefore:
+/20 = 255.255.240.0
+
+---------
+
+Q13: An instance has the address 10.20.37.200/22. What is the network address of its subnet, the last address, and the AWS usable range? How many AWS usable addresses is that?
+
+Answer:
+Network address: 10.20.36.0/22
+Last address: 10.20.39.255
+AWS usable range: 10.20.36.4 - 10.20.39.254
+AWS usable addresses: 1,019
+
+Work:
+/22 = 255.255.252.0
+
+256 - 252 = 4, so the block size is 4 in the third octet.
+
+37 falls in the block beginning at 36:
+36, 37, 38, 39
+
+Therefore:
+Network address = 10.20.36.0
+Last address = 10.20.39.255
+
+AWS reserves the first four addresses and the last address:
+First AWS usable = 10.20.36.4
+Last AWS usable = 10.20.39.254
+
+32 - 22 = 10 host bits
+2^10 = 1,024 total addresses
+1,024 - 5 = 1,019 AWS usable addresses
+
+----------
+
+Q14:
+
+Answer:
+a) 10.84.4.0/22 — Valid
+b) 10.84.6.0/23 — Valid
+c) 10.84.5.0/23 — Invalid
+d) 10.85.0.0/24 — Invalid
+
+The two valid networks overlap.
+
+Work:
+The VPC is 10.84.0.0/16, so valid subnets must be inside 10.84.x.x.
+
+a) /22 has a block size of 4. Third octet 4 is a valid boundary.
+b) /23 has a block size of 2. Third octet 6 is a valid boundary.
+c) /23 has a block size of 2. Third octet 5 is not a valid boundary.
+d) 10.85.0.0/24 is outside the 10.84.0.0/16 VPC.
+
+10.84.4.0/22 spans 10.84.4.0 through 10.84.7.255.
+10.84.6.0/23 spans 10.84.6.0 through 10.84.7.255.
+
+Therefore, a and b overlap.
+
+----------
+
+Q15: A team needs a subnet with at least 500 usable addresses in AWS.
+What is the smallest subnet that works? Show why one size smaller doesn't.
+
+Answer:
+/23
+
+Work:
+/23:
+32 - 23 = 9 host bits
+2^9 = 512 total addresses
+512 - 5 = 507 AWS assignable addresses
+
+/24:
+32 - 24 = 8 host bits
+2^8 = 256 total addresses
+256 - 5 = 251 AWS assignable addresses
+
+A /23 is the smallest subnet that provides at least 500 AWS assignable addresses.
+A /24 is one size smaller and provides only 251, so it is too small.
+
+------------
+
+Q16: Split 10.84.10.0/24 into 8 equal subnets. What prefix do they use? List all eight.
+
+Answer:
+The eight subnets use /27.
+
+10.84.10.0/27
+10.84.10.32/27
+10.84.10.64/27
+10.84.10.96/27
+10.84.10.128/27
+10.84.10.160/27
+10.84.10.192/27
+10.84.10.224/27
+
+Work:
+8 subnets are required.
+
+2^3 = 8, so I need to borrow 3 host bits.
+
+/24 + 3 = /27
+
+32 - 27 = 5 host bits remaining.
+2^5 = 32 addresses per subnet.
+
+Therefore, the subnet boundaries increase by 32:
+0, 32, 64, 96, 128, 160, 192, 224.
+
+--------------
+
+Q17: A subnet mask is 255.255.255.224. What is the prefix? How many total addresses, and how many AWS usable?
+
+Answer:
+Prefix: /27
+Total addresses: 32
+AWS usable addresses: 27
+
+Work:
+224 = 128 + 64 + 32
+224 in binary = 11100000
+
+Full binary mask:
+11111111.11111111.11111111.11100000
+
+There are 27 network bits, so the prefix is /27.
+
+32 - 27 = 5 host bits
+2^5 = 32 total addresses
+32 - 5 = 27 AWS usable addresses
+
+----------
+Q18:
+
+Answer:
+
+Public subnets:
+10.50.1.0/24
+10.50.2.0/24
+10.50.3.0/24
+
+Private subnets:
+10.50.12.0/22
+10.50.16.0/22
+10.50.20.0/22
+10.50.24.0/22
+10.50.28.0/22
+10.50.32.0/22
+
+Work:
+
+For the public subnets, I chose /24 because a /24 contains 256 total
+addresses. AWS reserves 5 addresses, leaving 251 assignable addresses,
+which satisfies the requirement for at least 200.
+
+For the private subnets, I chose /22. A /22 leaves 10 host bits, so
+2^10 = 1,024 total addresses. After subtracting the 5 addresses reserved
+by AWS, each /22 provides 1,019 assignable addresses, which satisfies
+the requirement for at least 1,000.
+
+I placed the three smaller public subnets at 10.50.1.0/24,
+10.50.2.0/24, and 10.50.3.0/24. I started the larger private subnets
+at 10.50.12.0/22 to keep them away from the public address space.
+A /22 has a block size of 4 in the third octet, so each private subnet
+must start on a multiple of 4. Starting at 12, I increased the third
+octet by 4 for each private subnet: 12, 16, 20, 24, 28, and 32.
+This keeps all nine subnets inside 10.50.0.0/16 without overlapping.
+
+-----------
+
+Q19: Which way does the packet go?
+
+Answer:
+a) 10.20.22.81 -> local
+b) 10.30.4.4 -> pcx-0abc
+c) 8.8.8.8 -> igw-0abc
+d) 10.99.0.5 -> igw-0abc, but the destination is not reachable through the public internet.
+
+Work:
+AWS selects the most specific matching route.
+
+a) 10.20.22.81 matches 10.20.0.0/16, so the local route is used.
+The /16 route is more specific than 0.0.0.0/0.
+
+b) 10.30.4.4 matches 10.30.0.0/16, so the VPC peering connection pcx-0abc is used.
+
+c) 8.8.8.8 does not match either /16 route, so it uses the default route 0.0.0.0/0 to igw-0abc.
+
+d) 10.99.0.5 does not match either /16 route, so the route table selects 0.0.0.0/0 to igw-0abc. However, 10.99.0.5 is inside the RFC 1918 private 10.0.0.0/8 address space, so it is not routable over the public internet and the packet cannot reach that destination that way.
+
+
+------
+
+Q20: Don't collide with the office.
+
+The on-premises network uses 10.0.0.0/12.
+
+Answer:
+
+a) 10.20.0.0/16 - SAFE
+b) 10.8.0.0/16  - OVERLAPS
+c) 10.15.0.0/16 - OVERLAPS
+d) 10.16.0.0/12 - SAFE
+
+Work:
+
+10.0.0.0/12 has the mask:
+
+255.240.0.0
+
+Binary mask:
+
+11111111.11110000.00000000.00000000
+
+The first four bits of the second octet are therefore part of the
+on-premises network.
+
+On-premises second octet:
+0 = 00000000
+The first four bits are 0000.
+
+This /12 therefore covers second-octet values 0 through 15.
+
+a) 10.20.0.0/16
+
+20 in binary:
+00010100
+
+The first four bits are 0001, which does not match the on-premises
+0000 prefix.
+
+SAFE - no overlap.
+
+
+b) 10.8.0.0/16
+
+8 in binary:
+00001000
+
+The first four bits are 0000, which matches the on-premises /12.
+
+OVERLAPS.
+
+
+c) 10.15.0.0/16
+
+15 in binary:
+00001111
+
+The first four bits are 0000, which matches the on-premises /12.
+
+OVERLAPS.
+
+
+d) 10.16.0.0/12
+
+16 in binary:
+00010000
+
+The first four bits are 0001, which differs from the on-premises
+0000 prefix.
+
+SAFE - no overlap.
+
+
