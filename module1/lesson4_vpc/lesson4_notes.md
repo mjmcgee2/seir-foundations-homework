@@ -39,3 +39,33 @@ Intentional overlap test:
 public-a 10.170.1.0/24 OVERLAPS public-b 10.170.1.0/24
 
 I intentionally changed public-b to 10.170.1.0/24 so that it overlapped public-a. The script detected the overlap and failed the plan as expected. I restored public-b to 10.170.2.0/24 and ran the script again, which returned PLAN OK.
+
+========================
+
+
+BAM 7.2 - Jira Backlog
+
+Space name: SEIR-Net_MichaelMcGee
+Space key: SNM
+
+Jira items
+
+Key | Type | Summary | Story points
+SNM-1 | Epic | Build us-east-1 VPC (10.170.0.0/16) | -
+SNM-2 | Story | As the public tier, I need 3 public subnets in 3 AZs so the web tier is distributed across Availability Zones | 3
+SNM-3 | Story | As the private application tier, I need 3 private subnets in 3 AZs so application resources can be distributed across Availability Zones | 3
+SNM-4 | Story | As the private data tier, I need 3 private subnets in 3 AZs so data resources can be distributed across Availability Zones | 3
+SNM-5 | Task | [Shared] Create balerica-vpc - 10.170.0.0/16 | 1
+SNM-6 | Task | [Shared] Create and attach Internet Gateway | 1
+SNM-8 | Task | [Public] Create public route table | 1
+SNM-9 | Task | [Private1] Create Private 1 route table | 1
+SNM-10 | Task | [Private2] Create Private 2 route table | 1
+SNM-11 | Task | [Public] Subnet balerica-public-a - 10.170.1.0/24 - us-east-1a | 1
+SNM-12 | Task | [Public] Subnet balerica-public-b - 10.170.2.0/24 - us-east-1b | 1
+SNM-13 | Task | [Public] Subnet balerica-public-c - 10.170.3.0/24 - us-east-1c | 1
+SNM-14 | Task | [Private1] Subnet balerica-private1-a - 10.170.11.0/24 - us-east-1a | 1
+SNM-15 | Task | [Private1] Subnet balerica-private1-b - 10.170.12.0/24 - us-east-1b | 1
+SNM-16 | Task | [Private1] Subnet balerica-private1-c - 10.170.13.0/24 - us-east-1c | 1
+SNM-17 | Task | [Private2] Subnet balerica-private2-a - 10.170.21.0/24 - us-east-1a | 1
+SNM-18 | Task | [Private2] Subnet balerica-private2-b - 10.170.22.0/24 - us-east-1b | 1
+SNM-19 | Task | [Private2] Subnet balerica-private2-c - 10.170.23.0/24 - us-east-1c | 1
