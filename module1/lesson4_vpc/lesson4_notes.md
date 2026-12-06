@@ -14,3 +14,28 @@ I used the same Amazon Linux 2023 configuration and the class seir\_ec2\_userdat
 
 One thing that caused some confusion was locating the Availability Zone information in the EC2 console which was later identified within the VPC subnet information. I verified the placement using the subnet configuration and then confirmed the Availability Zone displayed by the class page. All three instances successfully loaded the class page over port 80, and I captured the required screenshots before terminating the instances.
 
+======================
+
+BAM
+BAM 7.1 - Check My VPC
+Manual subnet checks:
+
+10.170.1.0/24
+
+Host bits: 32 - 24 = 8
+Total addresses: 2^8 = 256
+Subnet mask: 255.255.255.0
+AWS usable addresses: 256 - 5 = 251
+10.170.11.0/24
+
+Host bits: 32 - 24 = 8
+Total addresses: 2^8 = 256
+Subnet mask: 255.255.255.0
+AWS usable addresses: 256 - 5 = 251
+The script agreed with both of my manual calculations. My calculations and the script both showed a subnet mask of 255.255.255.0 and 251 AWS usable addresses for each /24 subnet.
+
+Intentional overlap test:
+
+public-a 10.170.1.0/24 OVERLAPS public-b 10.170.1.0/24
+
+I intentionally changed public-b to 10.170.1.0/24 so that it overlapped public-a. The script detected the overlap and failed the plan as expected. I restored public-b to 10.170.2.0/24 and ran the script again, which returned PLAN OK.
